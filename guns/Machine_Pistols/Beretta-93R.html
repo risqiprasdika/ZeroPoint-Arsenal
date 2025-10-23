@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZeroPoint Arsenal — Beretta 93R</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <style>
+    .product-meta dt { font-weight: 700; }
+    .product-meta dd { margin-bottom: .5rem; }
+    .order-success { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: .75rem; border-radius: .375rem; }
+    .modal-backdrop { background: rgba(0,0,0,0.5); }
+    .input-text { border: 1px solid #e5e7eb; padding: .5rem; border-radius: .375rem; }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <header class="custom-header flex justify-between items-center px-6 py-4">
+    <h1 class="text-2xl font-bold text-red-700">ZeroPoint Arsenal</h1>
+    <nav class="flex gap-4">
+      <a href="../../index.html" class="hover:text-red-600">Home</a>
+      <a href="../guns.html" class="hover:text-red-600">All Guns</a>
+    </nav>
+  </header>
+
+  <section class="text-center py-8 bg-gray-900 text-white">
+    <h2 class="text-3xl font-bold">Beretta 93R</h2>
+    <p class="mt-2">9×19mm Select-fire machine pistol — katalog produk & pemesanan (demo)</p>
+  </section>
+
+  <main class="container mx-auto py-10 px-4 space-y-12">
+
+    <div class="grid md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
+
+      <div class="flex justify-center items-center bg-white p-4 rounded-lg shadow-md">
+        <div class="relative" id="imgContainer" style="width:100%;max-width:600px;aspect-ratio:16/9;overflow:hidden;">
+          <img id="productImage"
+               src="https://www.taguagunleather.com/wp-content/uploads/2024/07/Beretta-93R.webp"
+               alt="Beretta 93R"
+               class="absolute inset-0 w-full h-full object-cover rounded-lg"
+               loading="lazy"
+               referrerpolicy="no-referrer">
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-2xl font-semibold text-red-700 mb-4">Beretta 93R — Detail Produk</h3>
+
+        <dl class="product-meta grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          <dt>Jenis & Kategori</dt><dd>Pistol / Machine Pistol</dd>
+          <dt>Merek & Model</dt><dd>Beretta — 93R</dd>
+          <dt>Nomor SKU / Model Produsen</dt><dd>BER-93R-9MM</dd>
+          <dt>Harga per satuan (USD)</dt><dd>$2,050.00</dd>
+          <dt>Stock (qty)</dt><dd id="stockQty">4</dd>
+          <dt>Kondisi</dt><dd id="conditionInfo">New — konfigurasi standar (demo listing)</dd>
+          <dt>Kaliber / Chamber</dt><dd>9×19mm Parabellum</dd>
+          <dt>Action / Mekanisme</dt><dd>Selective-fire: semi-auto / 3-round burst</dd>
+          <dt>Tipe tembak</dt><dd>Semi-auto standar, burst 3-round, full-auto terbatas</dd>
+          <dt>Kapasitas magazin</dt><dd>20 rounds detachable magazine</dd>
+          <dt>Tipe magazin</dt><dd>Steel, double-stack</dd>
+          <dt>Panjang laras</dt><dd>156 mm (6.14 in)</dd>
+          <dt>Panjang keseluruhan (OAL)</dt><dd>236 mm (9.29 in) — dengan stock dilipat</dd>
+          <dt>Berat</dt><dd>~950 g (tanpa amunisi)</dd>
+          <dt>Material & Finish</dt><dd>Steel slide, polymer frame, matte black finish</dd>
+          <dt>Sights bawaan</dt><dd>Fixed front sight, adjustable rear sight</dd>
+          <dt>Safety features</dt><dd>Trigger safety, firing pin safety, folding foregrip for stability</dd>
+          <dt>Rail / mounting interface</dt><dd>Optional Picatinny adapter untuk aksesori</dd>
+          <dt>Test fired?</dt><dd id="testFired">Yes — factory tested and function checked</dd>
+        </dl>
+
+        <p class="mt-4 text-sm text-gray-700">
+          <strong>Catatan:</strong> Beretta 93R adalah versi select-fire dari Beretta 92, dapat menembak dalam mode semi-auto atau tiga peluru sekaligus. 
+          Dilengkapi foregrip lipat untuk stabilitas, stock detachable untuk akurasi, dan magasin 20-round berkapasitas tinggi. Halaman ini adalah simulasi katalog demo.
+        </p>
+
+        <hr class="my-4">
+
+        <div class="bg-gray-50 p-4 rounded">
+          <h4 class="font-semibold mb-2">Form Pemesanan (Demo)</h4>
+          <form id="orderForm" class="space-y-3" onsubmit="return false;">
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">Nama Lengkap <span class="text-red-600">*</span></label>
+                <input id="fullname" type="text" class="input-text w-full" required>
+              </div>
+              <div>
+                <label class="block text-sm">Email <span class="text-red-600">*</span></label>
+                <input id="email" type="email" class="input-text w-full" required>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">Kuantitas (qty) <span class="text-red-600">*</span></label>
+                <input id="qty" type="number" min="1" value="1" class="input-text w-full" required>
+                <p id="qtyWarning" class="text-xs text-red-600 hidden mt-1"></p>
+              </div>
+              <div>
+                <label class="block text-sm">Varian / Konfigurasi</label>
+                <select id="desiredVariant" class="input-text w-full">
+                  <option value="Semi-auto">Semi-auto</option>
+                  <option value="3-round burst">3-round burst</option>
+                  <option value="Full-auto">Full-auto (demo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm">Alamat Pengiriman <span class="text-red-600">*</span></label>
+              <textarea id="address" rows="2" class="input-text w-full" required></textarea>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">No. Telepon <span class="text-red-600">*</span></label>
+                <input id="phone" type="tel" class="input-text w-full" required>
+              </div>
+              <div>
+                <label class="block text-sm">Metode Pembayaran</label>
+                <select id="paymentMethod" class="input-text w-full">
+                  <option>Bank Transfer (demo)</option>
+                  <option>Credit Card (demo)</option>
+                  <option>Cash on Delivery (demo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input id="agree" type="checkbox">
+              <label for="agree" class="text-sm">Saya setuju dengan syarat & ketentuan (demo)</label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="placeOrderBtn" type="button" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Place Order (Simulate)
+              </button>
+              <button id="resetBtn" type="button" class="bg-gray-200 px-4 py-2 rounded">
+                Reset
+              </button>
+              <div id="orderMessage" class="ml-auto"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="../Machine_Pistols.html" class="inline-block bg-gray-200 text-gray-800 px-5 py-2 rounded hover:bg-gray-300">
+        ← Back ke Machine Pistols
+      </a>
+    </div>
+
+<div id="successModal" class="hidden fixed inset-0 flex items-center justify-center z-50">
+  <div class="modal-backdrop absolute inset-0"></div>
+  <div class="relative bg-white rounded-lg shadow-lg p-6 max-w-sm text-center z-10">
+    <h3 class="text-xl font-semibold text-green-600 mb-2">✅ Order Simulated</h3>
+    <p id="modalText" class="text-gray-700 text-sm mb-4">Pesanan demo Anda telah disubmit.</p>
+    <button id="closeModal" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">OK</button>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="custom-footer text-center py-4 bg-gray-900 text-gray-300 mt-10">
+    &copy; 2025 ZeroPoint Arsenal. Demo ordering (simulasi). Pastikan kepatuhan hukum lokal.
+  </footer>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+document.getElementById('placeOrderBtn').addEventListener('click', function() {
+  const fullname = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const agree = document.getElementById('agree').checked;
+  if (!fullname || !email || !agree) {
+    alert('⚠️ Lengkapi data dan setujui syarat & ketentuan terlebih dahulu!');
+    return;
+  }
+  document.getElementById('successModal').classList.remove('hidden');
+});
+
+document.getElementById('closeModal').addEventListener('click', function() {
+  document.getElementById('successModal').classList.add('hidden');
+  document.getElementById('orderForm').reset();
+});
+</script>
+
+</body>
+</html>

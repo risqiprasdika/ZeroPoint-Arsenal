@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroPoint Arsenal | Home</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <header class="custom-header flex justify-between items-center px-6 py-4 shadow-md">
+    <h1 class="text-2xl font-bold text-red-700">ZeroPoint Arsenal</h1>
+    <button id="menuToggle" class="md:hidden text-2xl">☰</button>
+    <nav id="navMenu" class="hidden md:flex gap-6">
+     <a href="#" class="hover:text-red-600">Contact</a>
+    </nav>
+  </header>
+
+  <section class="text-center py-10 bg-gray-600 text-white">
+    <h2 class="text-4xl font-bold mb-2">Welcome to ZeroPoint Arsenal</h2>
+    <p class="text-lg">Your trusted source for Firearms, Ammo, and Accessories</p>
+    <button id="darkModeBtn" class="mt-5 bg-red-600 text-white px-5 py-2 rounded hover:bg-red-700 transition">
+      Toggle Dark Mode
+    </button>
+  </section>
+
+  <main class="container mx-auto py-10 grid md:grid-cols-3 gap-6 px-4">
+<a href="guns/guns.html" class="block">
+  <div class="custom-card bg-white shadow-lg rounded-lg overflow-hidden hover:scale-105 transition cursor-pointer">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTklfK1upVzS8_iucD7NJYetxjk_Ch69ZWMUlOYNGq5jg&s" 
+         alt="Gun" class="w-full h-56 object-cover">
+    <div class="p-4">
+      <h3 class="text-xl font-semibold mb-2 text-red-700">Gun</h3>
+      <p>
+        A gun is a weapon that propels a projectile using the force of an explosive or pressurized gas through a metal tube.
+      </p>
+    </div>
+  </div>
+</a>
+
+  <section class="bg-gray-600 text-white text-center py-10">
+    <h3 class="text-2xl font-bold mb-4">Contact Me</h3>
+    <img src="https://i.ibb.co/LdXLRSLc/images-removebg-preview.png" alt="Contact Icon" class="mx-auto w-24 h-24 mb-4">
+    <p>Email: contact@zeropointarsenal.com</p>
+    <p>Instagram: @zeropointarsenal</p>
+  </section>
+
+  <footer class="custom-footer text-center py-4 bg-gray-900 text-gray-300">
+    &copy; 2025 ZeroPoint Arsenal. All rights reserved.
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

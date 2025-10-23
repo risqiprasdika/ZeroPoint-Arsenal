@@ -1,0 +1,51 @@
+.dark-mode {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.dark-mode * {
+  color: #fff !important;
+}
+
+.dark-mode header,
+.dark-mode footer,
+.dark-mode .custom-card {
+  background-color: #111 !important;
+  border-color: #b91c1c !important;
+}
+
+body, header, footer, .custom-card {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+#imgContainer {
+  cursor: zoom-in;
+}
+
+#productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease-out;
+}
+
+.magnifier-lens {
+  position: absolute;
+  border: 2px solid #b91c1c;
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+  z-index: 30;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  background: rgba(255,255,255,0.05);
+}
+
+.magnifier-lens img {
+  position: absolute;
+  transform-origin: top left;
+  will-change: transform;
+  transition: transform 0.05s linear;
+}

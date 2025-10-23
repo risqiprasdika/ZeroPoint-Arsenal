@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZeroPoint Arsenal — NSV Heavy Machine Gun</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <style>
+    .product-meta dt { font-weight: 700; }
+    .product-meta dd { margin-bottom: .5rem; }
+    .order-success { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: .75rem; border-radius: .375rem; }
+    .modal-backdrop { background: rgba(0,0,0,0.5); }
+    .input-text { border: 1px solid #e5e7eb; padding: .5rem; border-radius: .375rem; }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <header class="custom-header flex justify-between items-center px-6 py-4">
+    <h1 class="text-2xl font-bold text-red-700">ZeroPoint Arsenal</h1>
+    <nav class="flex gap-4">
+      <a href="../../index.html" class="hover:text-red-600">Home</a>
+      <a href="../guns.html" class="hover:text-red-600">All Guns</a>
+    </nav>
+  </header>
+
+  <section class="text-center py-8 bg-gray-900 text-white">
+    <h2 class="text-3xl font-bold">NSV Heavy Machine Gun</h2>
+    <p class="mt-2">12.7×108mm Soviet-era heavy machine gun — katalog produk & pemesanan (demo)</p>
+  </section>
+
+  <main class="container mx-auto py-10 px-4 space-y-12">
+
+    <div class="grid md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
+
+      <div class="flex justify-center items-center bg-white p-4 rounded-lg shadow-md">
+        <div class="relative" id="imgContainer" style="width:100%;max-width:600px;aspect-ratio:16/9;overflow:hidden;">
+          <img id="productImage"
+               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8CMtlL3FByXvmfHdVGF4auDk5w9q76dptoA&s"
+               alt="NSV Heavy Machine Gun"
+               class="absolute inset-0 w-full h-full object-cover rounded-lg"
+               loading="lazy"
+               referrerpolicy="no-referrer">
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-2xl font-semibold text-red-700 mb-4">NSV — Detail Produk</h3>
+
+        <dl class="product-meta grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          <dt>Jenis & Kategori</dt><dd>Heavy Machine Gun</dd>
+          <dt>Merek & Asal</dt><dd>Kovrov Mechanical Plant — Soviet Union</dd>
+          <dt>Nomor Model / Penetapan</dt><dd>NSV “Utyos”</dd>
+          <dt>Harga per satuan (USD)</dt><dd>$9,500.00</dd>
+          <dt>Stock (qty)</dt><dd id="stockQty">4</dd>
+          <dt>Kondisi</dt><dd id="conditionInfo">Refurbished — Demo Listing</dd>
+          <dt>Kaliber / Chamber</dt><dd>12.7×108mm</dd>
+          <dt>Action / Mekanisme</dt><dd>Gas-operated, rotating bolt</dd>
+          <dt>Laju tembak</dt><dd>700–800 rounds per minute</dd>
+          <dt>Jarak efektif</dt><dd>2,000 m (target darat), 1,500 m (target udara)</dd>
+          <dt>Metode pengumpanan</dt><dd>Belt-fed (50-round disintegrating metal link)</dd>
+          <dt>Panjang laras</dt><dd>1,100 mm</dd>
+          <dt>Panjang keseluruhan</dt><dd>1,560 mm</dd>
+          <dt>Berat</dt><dd>~25 kg (senjata), ~41 kg dengan tripod</dd>
+          <dt>Material & Finish</dt><dd>Steel receiver, parkerized finish</dd>
+          <dt>Sights bawaan</dt><dd>Iron sights; kompatibel dengan optik anti-aircraft</dd>
+          <dt>Mounting system</dt><dd>Tripod atau vehicle mount</dd>
+          <dt>Introduksi</dt><dd>1971 — menggantikan DShK</dd>
+          <dt>Nama julukan</dt><dd>“Utyos” (arti: Cliff)</dd>
+        </dl>
+
+        <p class="mt-4 text-sm text-gray-700">
+          <strong>Catatan:</strong> NSV adalah senapan mesin berat buatan Uni Soviet yang dikembangkan pada awal 1970-an untuk menggantikan DShK. Menggunakan peluru 12.7×108mm, NSV dikenal karena desainnya yang lebih ringan, laju tembak tinggi, serta keandalan tinggi dalam berbagai kondisi medan. Senjata ini digunakan secara luas di kendaraan lapis baja, tank, dan posisi pertahanan tetap.
+        </p>
+
+        <hr class="my-4">
+
+        <div class="bg-gray-50 p-4 rounded">
+          <h4 class="font-semibold mb-2">Form Pemesanan (Demo)</h4>
+          <form id="orderForm" class="space-y-3" onsubmit="return false;">
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">Nama Lengkap <span class="text-red-600">*</span></label>
+                <input id="fullname" type="text" class="input-text w-full" required>
+              </div>
+              <div>
+                <label class="block text-sm">Email <span class="text-red-600">*</span></label>
+                <input id="email" type="email" class="input-text w-full" required>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">Kuantitas (qty) <span class="text-red-600">*</span></label>
+                <input id="qty" type="number" min="1" value="1" class="input-text w-full" required>
+                <p id="qtyWarning" class="text-xs text-red-600 hidden mt-1"></p>
+              </div>
+              <div>
+                <label class="block text-sm">Varian / Konfigurasi</label>
+                <select id="desiredVariant" class="input-text w-full">
+                  <option value="Tripod Mount">Tripod Mount</option>
+                  <option value="Vehicle Mount">Vehicle Mount</option>
+                  <option value="Tank Coaxial">Tank Coaxial</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm">Alamat Pengiriman <span class="text-red-600">*</span></label>
+              <textarea id="address" rows="2" class="input-text w-full" required></textarea>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm">No. Telepon <span class="text-red-600">*</span></label>
+                <input id="phone" type="tel" class="input-text w-full" required>
+              </div>
+              <div>
+                <label class="block text-sm">Metode Pembayaran</label>
+                <select id="paymentMethod" class="input-text w-full">
+                  <option>Bank Transfer (demo)</option>
+                  <option>Credit Card (demo)</option>
+                  <option>Cash on Delivery (demo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input id="agree" type="checkbox">
+              <label for="agree" class="text-sm">Saya setuju dengan syarat & ketentuan (demo)</label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="placeOrderBtn" type="button" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Place Order (Simulate)
+              </button>
+              <button id="resetBtn" type="button" class="bg-gray-200 px-4 py-2 rounded">
+                Reset
+              </button>
+              <div id="orderMessage" class="ml-auto"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="../Heavy_Machine_Guns.html" class="inline-block bg-gray-200 text-gray-800 px-5 py-2 rounded hover:bg-gray-300">
+        ← Back ke Heavy Machine Guns
+      </a>
+    </div>
+
+<div id="successModal" class="hidden fixed inset-0 flex items-center justify-center z-50">
+  <div class="modal-backdrop absolute inset-0"></div>
+  <div class="relative bg-white rounded-lg shadow-lg p-6 max-w-sm text-center z-10">
+    <h3 class="text-xl font-semibold text-green-600 mb-2">✅ Order Simulated</h3>
+    <p id="modalText" class="text-gray-700 text-sm mb-4">Pesanan demo Anda telah disubmit.</p>
+    <button id="closeModal" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">OK</button>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="custom-footer text-center py-4 bg-gray-900 text-gray-300 mt-10">
+    &copy; 2025 ZeroPoint Arsenal. Demo ordering (simulasi). Pastikan kepatuhan hukum lokal.
+  </footer>
+
+  <script src="../../js/script.js"></script>
+
+  <script>
+document.getElementById('placeOrderBtn').addEventListener('click', function() {
+  const fullname = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const agree = document.getElementById('agree').checked;
+  if (!fullname || !email || !agree) {
+    alert('⚠️ Lengkapi data dan setujui syarat & ketentuan terlebih dahulu!');
+    return;
+  }
+  document.getElementById('successModal').classList.remove('hidden');
+});
+
+document.getElementById('closeModal').addEventListener('click', function() {
+  document.getElementById('successModal').classList.add('hidden');
+  document.getElementById('orderForm').reset();
+});
+  </script>
+
+</body>
+</html>
