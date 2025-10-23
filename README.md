@@ -1,6 +1,6 @@
 # ZeroPoint Arsenal
 
-ZeroPoint Arsenal adalah website statis sederhana bertema **toko jual beli senjata api**, amunisi, dan aksesoris.
+ZeroPoint Arsenal adalah website statis sederhana bertema **toko jual beli senjata api**.
 
 ## 🧩 Struktur Project
 - **index.html** — Struktur utama halaman homepage.
@@ -18,14 +18,12 @@ ZeroPoint Arsenal adalah website statis sederhana bertema **toko jual beli senja
 - Desain responsif.
 - Mode gelap (dark mode toggle).
 - Menu navigasi toggle di tampilan mobile.
-- Tampilan produk: Gun, Ammo, dan Accessories.
+- Tampilan produk: Gun.
 - Bagian kontak dengan ikon.
 
 ## 📸 Preview
 Website ini menampilkan produk:
-- **Gun**
-- **Ammo**
-- **Guns Accessories**
+- Gun
 Dengan gambar dan deskripsi masing-masing.
 
 ---
